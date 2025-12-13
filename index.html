@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jue Jue | Internship Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #007BFF; 
+            --secondary-color: #6C757D; 
+            --background-color: #F8F9FA; 
+            --card-background: #FFFFFF; 
+            --text-color: #343A40; 
+            --font-family: 'Arial', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-family);
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--background-color);
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3 {
+            color: var(--text-color);
+            margin-bottom: 0.5em;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 1.5em;
+        }
+
+        p {
+            margin-bottom: 1em;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--primary-color);
+        }
+
+        section {
+            padding: 60px 5%;
+            min-height: 100vh; 
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            margin-top: 15px;
+            transition: background-color 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #0056b3;
+        }
+
+        .header {
+            background-color: var(--card-background);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .navbar a {
+            color: var(--text-color);
+            margin-left: 25px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .navbar a:hover {
+            color: var(--primary-color);
+        }
+
+        .menu-icon {
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: none; 
+        }
+
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            background-color: var(--background-color);
+        }
+
+        .hero-content {
+            max-width: 600px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            color: var(--primary-color);
+        }
+
+        .hero-content h2 {
+            font-size: 2rem;
+            color: var(--secondary-color);
+            margin-top: -10px;
+        }
+
+        .hero-image {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            overflow: hidden;
+            background-color: lightgray; 
+        }
+
+        .skills {
+            background-color: var(--card-background);
+        }
+
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .skill-card {
+            background: var(--background-color);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+            flex: 1;
+            min-width: 250px;
+            text-align: center;
+        }
+
+        .skill-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 5px;
+        }
+
+        .skill-card ul {
+            list-style: none;
+            text-align: left;
+            padding-left: 20px;
+        }
+
+        .skill-card ul li {
+            margin-bottom: 8px;
+        }
+
+        .projects-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .project-card {
+            background: var(--card-background);
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .project-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .project-card h3 {
+            padding: 15px 15px 5px;
+        }
+
+        .project-card p {
+            padding: 0 15px 15px;
+            font-size: 0.95rem;
+        }
+
+        .project-link {
+            display: inline-block;
+            margin: 0 15px 15px;
+            padding: 8px 15px;
+            border: 1px solid var(--primary-color);
+            border-radius: 4px;
+            color: var(--primary-color);
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .project-link:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .contact {
+            text-align: center;
+            background-color: var(--background-color);
+        }
+
+        .contact-links {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .contact-links a {
+            display: flex;
+            align-items: center;
+            font-size: 1.1rem;
+        }
+
+        .contact-links a i {
+            margin-right: 8px;
+            font-size: 1.5rem;
+        }
+
+        .footer {
+            background-color: var(--text-color);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 992px) {
+            .header {
+                padding: 10px 5%;
+            }
+
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding-top: 100px; 
+            }
+
+            .hero-content {
+                max-width: 100%;
+            }
+
+            .hero-content h1 {
+                font-size: 3rem;
+            }
+
+            .hero-content h2 {
+                font-size: 1.5rem;
+            }
+
+            .hero-image {
+                order: -1; 
+                margin-bottom: 20px;
+            }
+
+            .skill-card {
+                min-width: 100%;
+            }
+        }
+
+
+        @media (max-width: 768px) {
+            .navbar {
+                position: absolute;
+                top: 100%; 
+                left: 0;
+                width: 100%;
+                background: var(--card-background);
+                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+                display: none; 
+                flex-direction: column;
+                text-align: center;
+                padding: 10px 0;
+                transition: all 0.3s ease;
+            }
+
+            .navbar a {
+                display: block;
+                margin: 10px 0;
+                padding: 10px 0;
+                border-bottom: 1px solid #eee;
+            }
+
+            .menu-icon {
+                display: block; 
+            }
+
+            .navbar.active {
+                display: flex;
+            }
+
+            section {
+                padding: 40px 4%;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+
+            .contact-links {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <a href="#" class="logo">Jue Jue Khine Win</a>
+        <nav class="navbar" id="navbar">
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </nav>
+        <div class="menu-icon" id="menu-icon">
+            <i class="fas fa-bars"></i>
+        </div>
+    </header>
+
+    <section class="hero" id="about">
+        <div class="hero-content">
+            <h1>Hello, I'm Jue Jue Khine Win</h1>
+            <h2>Aspiring Software Developer Intern</h2>
+            <p>I am a passionate student focused on creating efficient and user-friendly digital solutions. Ready to bring my skills to a challenging internship environment.</p>
+            <a href="[Link to your Resume PDF]" class="btn" download>Download CV</a>
+        </div>
+        <div class="hero-image">
+            
+        </div>
+    </section>
+
+    <section class="skills" id="skills">
+        <h2>🚀 My Skills</h2>
+        <div class="skills-container">
+            <div class="skill-card">
+                <h3>Front-End</h3>
+                <ul>
+                    <li>HTML5, CSS3, JavaScript (ES6+)</li>
+                    <li>React</li>
+                    <li>Responsive Design </li>
+                </ul>
+            </div>
+            <div class="skill-card">
+                <h3>Back-End</h3>
+                <ul>
+                    <li>C# / Python / Java </li>
+                    <li>Flask / ASP.NET</li>
+                    <li>Databases (MySQL, SQLite, Microsoft Access)</li>
+                </ul>
+            </div>
+            <div class="skill-card">
+                <h3>Tools & Others</h3>
+                <ul>
+                    <li>Git & GitHub</li>
+                    <li>VS Code, Chrome DevTools</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="projects" id="projects">
+        <h2>💡 Featured Projects</h2>
+        <div class="projects-container">
+            <div class="project-card">
+                <img src="[Image URL of Project 1 Screenshot]" alt="Project 1">
+                <h3>Educatiom for Kids Website</h3>
+                <p>A fully responsive e-commerce site built with React and styled with CSS modules. Features a mock shopping cart and product filtering.</p>
+                <a href="[Link to Project 1 Live Demo]" target="_blank" class="project-link">View Demo</a>
+                <a href="[Link to Project 1 GitHub Repo]" target="_blank" class="project-link">GitHub Repo</a>
+            </div>
+
+            <div class="project-card">
+                <img src="[Image URL of Project 2 Screenshot]" alt="Project 2">
+                <h3>Simple To-Do List App</h3>
+                <p>A classic web application demonstrating vanilla JavaScript DOM manipulation and local storage integration.</p>
+                <a href="[Link to Project 2 Live Demo]" target="_blank" class="project-link">View Demo</a>
+                <a href="[Link to Project 2 GitHub Repo]" target="_blank" class="project-link">GitHub Repo</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <h2>📬 Get In Touch</h2>
+        <p>I'm currently seeking a paid internship opportunity. Feel free to connect!</p>
+        <div class="contact-links">
+            <a href="juejuekhinewin@gmail.com" target="_blank"><i class="fas fa-envelope"></i> Email</a>
+            <a href="https://linkedin.com/in/yourprofile" target="_blank"><i class="fab fa-linkedin"></i> LinkedIn</a>
+            <a href="https://github.com/yourprofile" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>&copy; 2026 Jue Jue</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuIcon = document.getElementById('menu-icon');
+            const navbar = document.getElementById('navbar');
+
+            menuIcon.addEventListener('click', () => {
+                navbar.classList.toggle('active');
+                const icon = menuIcon.querySelector('i');
+                icon.classList.toggle('fa-bars');
+                icon.classList.toggle('fa-times');
+            });
+
+            document.querySelectorAll('.navbar a').forEach(link => {
+                link.addEventListener('click', () => {
+                    if (navbar.classList.contains('active')) {
+                        navbar.classList.remove('active');
+                        const icon = menuIcon.querySelector('i');
+                        icon.classList.add('fa-bars');
+                        icon.classList.remove('fa-times');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
